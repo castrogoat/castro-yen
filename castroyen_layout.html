@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CastroYen — WebGL Builds // Uchiha Edition</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) para renderização 3D WebGL em alto FPS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Fontes Inter e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-up': 'slideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translate3d(0, 16px, 0)' },
+              '100%': { opacity: '1', transform: 'translate3d(0, 0, 0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base monocromática otimizada para GPU */
+    html, body {
+      background-color: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Scrollbar minimalista preto e branco */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+    }
+
+    /* Canvas 3D fixo no fundo */
+    #webgl-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Aceleração de hardware nos cards estilo tavvkkj.xyz */
+    .build-card {
+      will-change: transform, border-color, box-shadow;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.28s ease;
+    }
+    .build-card:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: 0 14px 40px -12px rgba(255, 255, 255, 0.16);
+    }
+
+    /* Pulso sutil de relâmpago (Chidori) na borda ativa */
+    @keyframes chidoriFlash {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+      50% { box-shadow: 0 0 24px rgba(255, 255, 255, 0.35); }
+    }
+    .chidori-active {
+      animation: chidoriFlash 0.35s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans selection:bg-white selection:text-black min-h-screen flex flex-col justify-between">
+
+  <!-- Canvas WebGL 3D de Fundo (Mangekyō Geométrico 3D + Rede Neural/Chidori em Alto FPS) -->
+  <canvas id="webgl-bg" aria-hidden="true"></canvas>
+
+  <!-- Vinheta radial sutil para contraste perfeito -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.78)_100%)]"></div>
+
+  <!-- Barra Superior Minimalista -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Marca CastroYen + Emblema Uchiwa Minimalista -->
+      <a href="#topo" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <!-- Ícone Vetorial Uchiwa (Leque Clã Uchiha) Monocromático -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C7.03 2 3 5.82 3 10.5C3 13.73 4.92 16.53 7.75 17.95L10.5 16.2V22H13.5V16.2L16.25 17.95C19.08 16.53 21 13.73 21 10.5C21 5.82 16.97 2 12 2Z" fill="currentColor"/>
+            <path d="M3.2 11.2H20.8" stroke="#000000" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-bold tracking-tight text-lg text-white">CastroYen</span>
+          <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-widest text-white/50 border border-white/15 px-1.5 py-0.5 rounded">
+            UCHIHA // WGL
+          </span>
+        </div>
+      </a>
+
+      <!-- Filtros Rápidos (Sem Redirects) -->
+      <nav aria-label="Filtros de Builds" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 p-1 rounded-xl">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all">
+          Todas (06)
+        </button>
+        <button data-filter="doujutsu" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
+          Dōjutsu 3D
+        </button>
+        <button data-filter="raiton" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
+          Raiton / Shaders
+        </button>
+        <button data-filter="susanoo" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
+          Susanoo Mesh
+        </button>
+      </nav>
+
+      <!-- Controles de Performance & Pulso Chidori -->
+      <div class="flex items-center gap-2">
+        <button
+          id="chidori-trigger"
+          type="button"
+          title="Disparar pulso Chidori no cenário 3D"
+          class="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white hover:text-black border border-white/15 font-mono text-xs text-white/80 transition-all active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span class="hidden sm:inline">Chidori</span>
+        </button>
+
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span id="fps-counter" class="text-white font-semibold">60 FPS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="topo" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-12 pb-20">
+    
+    <!-- Seção Hero Minimalista -->
+    <section class="max-w-2xl mb-12 animate-slide-up">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.03] mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-white/70">
+          SASUKE ARCHIVE // WEBGL 2.0 RUNTIME
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08] mb-4">
+        Builds 3D minimalistas em <span class="text-white/50">alto FPS.</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-white/60 leading-relaxed max-w-xl">
+        Repositório experimental de shaders, malhas geométricas e simulações WebGL inspiradas no legado de Sasuke Uchiha. Clique em qualquer build para executar o viewport 3D instantaneamente.
+      </p>
+
+      <!-- Filtros Mobile -->
+      <div class="flex md:hidden flex-wrap items-center gap-1.5 mt-6">
+        <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all">
+          Todas
+        </button>
+        <button data-filter="doujutsu" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
+          Dōjutsu 3D
+        </button>
+        <button data-filter="raiton" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
+          Raiton
+        </button>
+        <button data-filter="susanoo" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
+          Susanoo
+        </button>
+      </div>
+    </section>
+
+    <!-- Grade de Builds WebGL (Estilo Minimalista tavvkkj.xyz) -->
+    <section aria-label="Lista de Builds WebGL">
+      <div id="builds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Cards injetados via JavaScript para filtragem e execução instantânea -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Minimalista -->
+  <footer class="relative z-10 border-t border-white/10 bg-black/70 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/45">
+      <div class="flex items-center gap-2">
+        <span class="text-white font-semibold">CastroYen</span>
+        <span>//</span>
+        <span>Konoha Nukenin WebGL Index</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>MONOCHROME GPU PIPELINE</span>
+        <span class="text-white/70">120HZ READY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Interativo de Execução WebGL 3D (Sem Redirects Externos) -->
+  <div
+    id="viewport-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl animate-fade-in"
+  >
+    <div class="relative w-full max-w-4xl bg-black border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      
+      <!-- Cabeçalho do Viewport 3D -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.02]">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modal-code" class="font-mono text-xs px-2 py-0.5 rounded bg-white text-black font-bold">
+            01
+          </span>
+          <h2 id="modal-title" class="font-mono text-sm sm:text-base font-semibold text-white truncate">
+            MANGEKYO_CORE.WGL
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="toggle-wireframe"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black font-mono text-xs transition-colors"
+          >
+            Wireframe: ON
+          </button>
+          <button
+            id="close-modal"
+            type="button"
+            aria-label="Fechar viewport"
+            class="p-1.5 rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Área do Canvas 3D Interativo -->
+      <div id="modal-canvas-container" class="relative w-full h-[52vh] sm:h-[60vh] bg-black cursor-grab active:cursor-grabbing select-none">
+        <canvas id="modal-webgl-canvas" class="w-full h-full block"></canvas>
+
+        <!-- HUD Telemetria Interna do Build -->
+        <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] text-white/60 space-y-1 bg-black/60 backdrop-blur-md px-3 py-2 rounded-xl border border-white/10">
+          <div id="hud-technique">TÉCNICA: ETERNAL MANGEKYŌ SHARINGAN</div>
+          <div id="hud-polys">VÉRTICES: 2,480 // DRAW CALLS: 4</div>
+          <div class="text-white/40">ARRASTE PARA ROTACIONAR • TOQUE PARA PULSAR</div>
+        </div>
+
+        <div class="absolute bottom-3 right-3 pointer-events-none font-mono text-[11px] text-white bg-black/70 px-2.5 py-1 rounded-lg border border-white/15">
+          <span id="modal-fps">60 FPS</span>
+        </div>
+      </div>
+
+      <!-- Rodapé do Modal -->
+      <div class="px-4 sm:px-6 py-3 border-t border-white/10 bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/60">
+        <p id="modal-desc" class="truncate">Simulação vetorial 3D em tempo real.</p>
+        <span class="font-mono text-[11px] text-white/40 shrink-0">CASTROYEN ENGINE v2.4</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Dados das Builds WebGL inspiradas em Sasuke Uchiha
+     * Estética monocromática minimalista com metadados técnicos
+     */
+    const BUILDS = [
+      {
+        id: 'mangekyo',
+        code: '01',
+        name: 'MANGEKYO_ATOM.WGL',
+        category: 'doujutsu',
+        tag: 'DŌJUTSU 3D',
+        technique: 'ETERNAL MANGEKYŌ SHARINGAN',
+        desc: 'Anéis atômicos entrelaçados e núcleo Choku-Tomoe em rotação vetorial de alto FPS.',
+        vertices: '3,120',
+        drawCalls: '5',
+      },
+      {
+        id: 'chidori',
+        code: '02',
+        name: 'CHIDORI_SENBON.WGL',
+        category: 'raiton',
+        tag: 'RAITON SHADER',
+        technique: 'CHIDORI // MIL PÁSSAROS',
+        desc: 'Núcleo de alta frequência com descargas elétricas procedurais reagindo ao movimento.',
+        vertices: '4,860',
+        drawCalls: '6',
+      },
+      {
+        id: 'susanoo',
+        code: '03',
+        name: 'SUSANOO_RIBCAGE.WGL',
+        category: 'susanoo',
+        tag: 'SUSANOO MESH',
+        technique: 'ARMADURA ETÉREA // FORMA ESQUELÉTICA',
+        desc: 'Malha estrutural simétrica em wireframe monocromático com pulsação de chakra.',
+        vertices: '5,400',
+        drawCalls: '4',
+      },
+      {
+        id: 'amaterasu',
+        code: '04',
+        name: 'AMATERASU_VORTEX.WGL',
+        category: 'doujutsu',
+        tag: 'DŌJUTSU 3D',
+        technique: 'CHAMAS NEGRAS INEXTINGUÍVEIS',
+        desc: 'Vórtice helicoidal de partículas de alto contraste com ascensão turbulenta.',
+        vertices: '2,900',
+        drawCalls: '3',
+      },
+      {
+        id: 'rinnegan',
+        code: '05',
+        name: 'CHIBAKU_TENSEI.WGL',
+        category: 'doujutsu',
+        tag: 'RINNEGAN GRAVITY',
+        technique: 'DEVASTAÇÃO PLANETÁRIA // SINGULARIDADE',
+        desc: 'Esfera gravitacional central atraindo fragmentos poligonais em órbita contínua.',
+        vertices: '3,740',
+        drawCalls: '5',
+      },
+      {
+        id: 'kusanagi',
+        code: '06',
+        name: 'KUSANAGI_CHOKUTO.WGL',
+        category: 'raiton',
+        tag: 'WEAPON MESH',
+        technique: 'ESPADA DE KUSANAGI // FLUXO RAITON',
+        desc: 'Geometria laminada minimalista envolta por anéis de ressonância elétrica.',
+        vertices: '1,980',
+        drawCalls: '4',
+      },
+    ];
+
+    /**
+     * Renderização dos Cards na Grade Principal
+     */
+    const gridEl = document.getElementById('builds-grid');
+    let currentFilter = 'all';
+
+    function getCardSVG(id) {
+      // Ícones SVG geométricos monocromáticos inspirados nas técnicas do Sasuke
+      const icons = {
+        mangekyo: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-500 group-hover:rotate-90" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(30 32 32)" stroke="currentColor" stroke-width="1.4"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(90 32 32)" stroke="currentColor" stroke-width="1.4"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" transform="rotate(150 32 32)" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor"/>
+          </svg>`,
+        chidori: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M32 6L28 20L36 22L32 32M32 58L36 44L28 42L32 32M6 32L20 28L22 36L32 32M58 32L44 36L42 28L32 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`,
+        susanoo: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10V54" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16 20C22 16 42 16 48 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M13 30C21 25 43 25 51 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17 40C23 36 41 36 47 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="32,8 37,14 27,14" fill="currentColor"/>
+          </svg>`,
+        amaterasu: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-500 group-hover:-translate-y-1" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C38 22 48 28 44 42C41 51 23 51 20 42C16 28 26 22 32 10Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M32 24C35 31 39 35 37 42C35 46 29 46 27 42C25 35 29 31 32 24Z" fill="currentColor"/>
+          </svg>`,
+        rinnegan: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="6" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="2.2" fill="currentColor"/>
+          </svg>`,
+        kusanagi: `
+          <svg class="w-12 h-12 text-white/85 transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 64 64" fill="none">
+            <path d="M14 50L48 16L52 12L48 20L18 50H14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M21 39L25 43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+      };
+      return icons[id] || icons.mangekyo;
+    }
+
+    function renderBuilds(filter = 'all') {
+      const filtered = filter === 'all'
+        ? BUILDS
+        : BUILDS.filter((b) => b.category === filter);
+
+      gridEl.innerHTML = filtered
+        .map(
+          (build) => `
+          <article
+            data-build-id="${build.id}"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir build ${build.name}"
+            class="build-card group relative rounded-2xl border border-white/12 bg-black/75 backdrop-blur-md p-5 flex flex-col justify-between cursor-pointer focus:outline-none focus:border-white"
+          >
+            <!-- Topo do Card -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono text-xs text-white/40 group-hover:text-white transition-colors">
+                  // ${build.code}
+                </span>
+                <span class="font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-md border border-white/12 bg-white/[0.03] text-white/70">
+                  ${build.tag}
+                </span>
+              </div>
+
+              <!-- Preview Geométrico Minimalista -->
+              <div class="h-28 rounded-xl border border-white/10 bg-white/[0.02] group-hover:bg-white/[0.05] group-hover:border-white/25 transition-colors flex items-center justify-center mb-5 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                ${getCardSVG(build.id)}
+              </div>
+
+              <h3 class="font-mono text-sm sm:text-base font-bold text-white tracking-tight mb-1.5 group-hover:underline underline-offset-4">
+                ${build.name}
+              </h3>
+              <p class="text-xs text-white/55 leading-relaxed mb-5">
+                ${build.desc}
+              </p>
+            </div>
+
+            <!-- Rodapé do Card -->
+            <div class="pt-3.5 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
+              <span class="text-white/40">${build.vertices} VERTS</span>
+              <span class="inline-flex items-center gap-1.5 text-white font-medium group-hover:translate-x-0.5 transition-transform">
+                EXECUTAR
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      // Vincular eventos de clique e teclado (Enter/Space)
+      document.querySelectorAll('.build-card').forEach((card) => {
+        const openHandler = () => {
+          const id = card.getAttribute('data-build-id');
+          openBuildModal(id);
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    // Controle dos botões de filtro
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const isMatch = b.getAttribute('data-filter') === currentFilter;
+          b.classList.toggle('bg-white', isMatch);
+          b.classList.toggle('text-black', isMatch);
+          b.classList.toggle('text-white/60', !isMatch);
+          b.classList.toggle('text-white/70', !isMatch);
+        });
+        renderBuilds(currentFilter);
+      });
+    });
+
+    /**
+     * CENA WEBGL 3D DE FUNDO (ALTO FPS + MANGEKYŌ SHARINGAN GEOMÉTRICO)
+     */
+    let bgScene, bgCamera, bgRenderer, mangekyoGroup, particlesMesh;
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+    let chidoriSurge = 0;
+
+    function initBackgroundWebGL() {
+      const canvas = document.getElementById('webgl-bg');
+      bgScene = new THREE.Scene();
+
+      bgCamera = new THREE.PerspectiveCamera(
+        55,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+      bgCamera.position.z = 14;
+
+      bgRenderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        powerPreference: 'high-performance',
+        alpha: true,
+      });
+      bgRenderer.setSize(window.innerWidth, window.innerHeight);
+      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Grupo Central: Geometria 3D inspirada no Eternal Mangekyō Sharingan do Sasuke
+      mangekyoGroup = new THREE.Group();
+      mangekyoGroup.position.set(3.2, 0.4, -2);
+      bgScene.add(mangekyoGroup);
+
+      const lineMatBright = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.28,
+      });
+      const lineMatSubtle = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.12,
+      });
+
+      // 3 Elipses Atômicas (Padrão Choku-Tomoe do Sasuke)
+      for (let i = 0; i < 3; i++) {
+        const curve = new THREE.EllipseCurve(0, 0, 4.2, 1.45, 0, 2 * Math.PI, false, 0);
+        const points = curve.getPoints(96);
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+        const ellipse = new THREE.Line(geo, lineMatBright);
+        ellipse.rotation.z = (i * Math.PI) / 3;
+        mangekyoGroup.add(ellipse);
+      }
+
+      // Anéis concêntricos externos (Rinnegan / Sharingan Orbit)
+      [4.6, 5.4].forEach((radius, idx) => {
+        const ringGeo = new THREE.RingGeometry(radius - 0.02, radius, 96);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: idx === 0 ? 0.18 : 0.08,
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        mangekyoGroup.add(ring);
+      });
+
+      // Núcleo Icosaedro Wireframe
+      const coreGeo = new THREE.IcosahedronGeometry(1.1, 1);
+      const coreEdges = new THREE.EdgesGeometry(coreGeo);
+      const coreWire = new THREE.LineSegments(coreEdges, lineMatBright);
+      mangekyoGroup.add(coreWire);
+
+      // Campo de Partículas Minimalistas (Estrelas / Faíscas Raiton)
+      const particleCount = 320;
+      const posArray = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        posArray[i] = (Math.random() - 0.5) * 32;
+        posArray[i + 1] = (Math.random() - 0.5) * 20;
+        posArray[i + 2] = (Math.random() - 0.5) * 18 - 4;
+      }
+
+      const particlesGeo = new THREE.BufferGeometry();
+      particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particlesMat = new THREE.PointsMaterial({
+        color: 0xffffff,
+        size: 0.055,
+        transparent: true,
+        opacity: 0.45,
+      });
+
+      particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+      bgScene.add(particlesMesh);
+    }
+
+    // Pulso Chidori no fundo 3D ao clicar no botão do header
+    document.getElementById('chidori-trigger').addEventListener('click', (e) => {
+      chidoriSurge = 1.0;
+      const btn = e.currentTarget;
+      btn.classList.remove('chidori-active');
+      void btn.offsetWidth;
+      btn.classList.add('chidori-active');
+    });
+
+    // Parallax suave com Mouse e Touch
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length > 0) {
+          mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+          mouseY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
+        }
+      },
+      { passive: true }
+    );
+
+    /**
+     * MODAL VIEWPORT 3D INTERATIVO (EXECUTA CADA BUILD DO SASUKE EM TEMPO REAL)
+     */
+    let modalScene, modalCamera, modalRenderer, activeBuildGroup;
+    let isModalOpen = false;
+    let isWireframe = true;
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let modalRotation = { x: 0.25, y: 0.4 };
+    let modalPulse = 0;
+    let currentModalBuildId = 'mangekyo';
+
+    const modalEl = document.getElementById('viewport-modal');
+    const modalCanvas = document.getElementById('modal-webgl-canvas');
+    const modalContainer = document.getElementById('modal-canvas-container');
+
+    function initModalRenderer() {
+      if (modalRenderer) return;
+      modalScene = new THREE.Scene();
+      modalCamera = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 100);
+      modalCamera.position.z = 7.5;
+
+      modalRenderer = new THREE.WebGLRenderer({
+        canvas: modalCanvas,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+      modalRenderer.setClearColor(0x000000, 1);
+      modalRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    }
+
+    function resizeModalCanvas() {
+      if (!modalRenderer || !modalContainer) return;
+      const rect = modalContainer.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      modalCamera.aspect = rect.width / rect.height;
+      modalCamera.updateProjectionMatrix();
+      modalRenderer.setSize(rect.width, rect.height, false);
+    }
+
+    function createBuildMesh(buildId, wireframeMode) {
+      if (activeBuildGroup) {
+        modalScene.remove(activeBuildGroup);
+      }
+
+      activeBuildGroup = new THREE.Group();
+      const whiteLineMat = new THREE.LineBasicMaterial({ color: 0xffffff });
+      const meshMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        wireframe: wireframeMode,
+        transparent: true,
+        opacity: wireframeMode ? 0.75 : 0.9,
+      });
+
+      if (buildId === 'mangekyo') {
+        // Eternal Mangekyō Sharingan 3D
+        for (let i = 0; i < 3; i++) {
+          const curve = new THREE.EllipseCurve(0, 0, 2.6, 0.85, 0, Math.PI * 2, false, 0);
+          const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(100));
+          const line = new THREE.Line(geo, whiteLineMat);
+          line.rotation.z = (i * Math.PI) / 3;
+          activeBuildGroup.add(line);
+        }
+        const torus = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.04, 16, 100), meshMat);
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 1), meshMat);
+        activeBuildGroup.add(torus, core);
+      } else if (buildId === 'chidori') {
+        // Chidori: Núcleo elétrico + raios radiais
+        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 2), meshMat);
+        activeBuildGroup.add(core);
+        for (let i = 0; i < 18; i++) {
+          const pts = [new THREE.Vector3(0, 0, 0)];
+          const dir = new THREE.Vector3(
+            Math.random() - 0.5,
+            Math.random() - 0.5,
+            Math.random() - 0.5
+          ).normalize();
+          for (let step = 1; step <= 5; step++) {
+            pts.push(
+              dir
+                .clone()
+                .multiplyScalar(step * 0.65)
+                .add(
+                  new THREE.Vector3(
+                    (Math.random() - 0.5) * 0.45,
+                    (Math.random() - 0.5) * 0.45,
+                    (Math.random() - 0.5) * 0.45
+                  )
+                )
+            );
+          }
+          const boltGeo = new THREE.BufferGeometry().setFromPoints(pts);
+          activeBuildGroup.add(new THREE.Line(boltGeo, whiteLineMat));
+        }
+      } else if (buildId === 'susanoo') {
+        // Susanoo: Costelas esqueléticas simétricas em arco
+        const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.2, 12), meshMat);
+        activeBuildGroup.add(spine);
+        for (let i = -2; i <= 2; i++) {
+          const ribRadius = 2.0 - Math.abs(i) * 0.28;
+          const rib = new THREE.Mesh(
+            new THREE.TorusGeometry(ribRadius, 0.07, 10, 48, Math.PI * 1.35),
+            meshMat
+          );
+          rib.position.y = i * 0.72;
+          rib.rotation.x = Math.PI / 2;
+          rib.rotation.z = -Math.PI * 0.18;
+          activeBuildGroup.add(rib);
+        }
+      } else if (buildId === 'amaterasu') {
+        // Amaterasu: Vórtice cônico helicoidal
+        const spiralPts = [];
+        for (let i = 0; i < 260; i++) {
+          const t = i / 260;
+          const angle = t * Math.PI * 12;
+          const r = (1 - t) * 2.2 + 0.15;
+          spiralPts.push(new THREE.Vector3(Math.cos(angle) * r, (t - 0.5) * 4.4, Math.sin(angle) * r));
+        }
+        const spiralGeo = new THREE.BufferGeometry().setFromPoints(spiralPts);
+        activeBuildGroup.add(new THREE.Line(spiralGeo, whiteLineMat));
+        const innerCone = new THREE.Mesh(new THREE.ConeGeometry(1.3, 3.6, 16, 4, true), meshMat);
+        activeBuildGroup.add(innerCone);
+      } else if (buildId === 'rinnegan') {
+        // Chibaku Tensei: Núcleo gravitacional + satélites orbitais
+        const planet = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 2), meshMat);
+        activeBuildGroup.add(planet);
+        for (let i = 0; i < 28; i++) {
+          const rock = new THREE.Mesh(
+            new THREE.TetrahedronGeometry(0.18 + Math.random() * 0.16, 0),
+            meshMat
+          );
+          const angle = (i / 28) * Math.PI * 2;
+          const dist = 2.1 + (i % 3) * 0.45;
+          rock.position.set(
+            Math.cos(angle) * dist,
+            ((i % 5) - 2) * 0.35,
+            Math.sin(angle) * dist
+          );
+          activeBuildGroup.add(rock);
+        }
+      } else if (buildId === 'kusanagi') {
+        // Espada Kusanagi (Chokutō reta minimalista)
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.8, 0.06), meshMat);
+        blade.position.y = 0.5;
+        const guard = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.12, 0.22), meshMat);
+        guard.position.y = -1.4;
+        const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.1, 12), meshMat);
+        hilt.position.y = -2.0;
+        const auraRing = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.02, 8, 64), meshMat);
+        auraRing.rotation.x = Math.PI / 2;
+        activeBuildGroup.add(blade, guard, hilt, auraRing);
+      }
+
+      modalScene.add(activeBuildGroup);
+    }
+
+    function openBuildModal(buildId) {
+      const build = BUILDS.find((b) => b.id === buildId) || BUILDS[0];
+      currentModalBuildId = build.id;
+
+      document.getElementById('modal-code').textContent = build.code;
+      document.getElementById('modal-title').textContent = build.name;
+      document.getElementById('modal-desc').textContent = build.desc;
+      document.getElementById('hud-technique').textContent = `TÉCNICA: ${build.technique}`;
+      document.getElementById('hud-polys').textContent = `VÉRTICES: ${build.vertices} // DRAW CALLS: ${build.drawCalls}`;
+
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      isModalOpen = true;
+
+      initModalRenderer();
+      resizeModalCanvas();
+      createBuildMesh(build.id, isWireframe);
+    }
+
+    function closeBuildModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      isModalOpen = false;
+    }
+
+    document.getElementById('close-modal').addEventListener('click', closeBuildModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeBuildModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isModalOpen) closeBuildModal();
+    });
+
+    document.getElementById('toggle-wireframe').addEventListener('click', (e) => {
+      isWireframe = !isWireframe;
+      e.currentTarget.textContent = `Wireframe: ${isWireframe ? 'ON' : 'OFF'}`;
+      createBuildMesh(currentModalBuildId, isWireframe);
+    });
+
+    // Interação Mouse & Touch dentro do Viewport 3D do Modal
+    modalContainer.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      prevPointer = { x: e.clientX, y: e.clientY };
+      modalPulse = 0.25;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging || !isModalOpen) return;
+      const dx = e.clientX - prevPointer.x;
+      const dy = e.clientY - prevPointer.y;
+      modalRotation.y += dx * 0.008;
+      modalRotation.x += dy * 0.008;
+      prevPointer = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    modalContainer.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length > 0) {
+          isDragging = true;
+          prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          modalPulse = 0.25;
+        }
+      },
+      { passive: true }
+    );
+    modalContainer.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!isDragging || !isModalOpen || e.touches.length === 0) return;
+        const dx = e.touches[0].clientX - prevPointer.x;
+        const dy = e.touches[0].clientY - prevPointer.y;
+        modalRotation.y += dx * 0.01;
+        modalRotation.x += dy * 0.01;
+        prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      },
+      { passive: true }
+    );
+    modalContainer.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    /**
+     * LOOP PRINCIPAL DE ANIMAÇÃO EM ALTO FPS + TELEMETRIA DE FPS REAL
+     */
+    let lastTime = performance.now();
+    let frameCount = 0;
+    const fpsEl = document.getElementById('fps-counter');
+    const modalFpsEl = document.getElementById('modal-fps');
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      // Cálculo preciso de FPS
+      frameCount++;
+      if (now - lastTime >= 500) {
+        const currentFps = Math.round((frameCount * 1000) / (now - lastTime));
+        fpsEl.textContent = `${currentFps} FPS`;
+        if (isModalOpen) {
+          modalFpsEl.textContent = `${currentFps} FPS`;
+        }
+        frameCount = 0;
+        lastTime = now;
+      }
+
+      // Interpolação suave da câmera de fundo (Alto FPS)
+      targetX += (mouseX * 0.8 - targetX) * 0.05;
+      targetY += (mouseY * 0.5 - targetY) * 0.05;
+
+      if (mangekyoGroup) {
+        const speedBoost = 1 + chidoriSurge * 8;
+        mangekyoGroup.rotation.z += 0.0028 * speedBoost;
+        mangekyoGroup.rotation.x = targetY * 0.35;
+        mangekyoGroup.rotation.y = targetX * 0.45;
+
+        const scalePulse = 1 + chidoriSurge * 0.14;
+        mangekyoGroup.scale.set(scalePulse, scalePulse, scalePulse);
+      }
+
+      if (particlesMesh) {
+        particlesMesh.rotation.y += 0.0006 * (1 + chidoriSurge * 5);
+        particlesMesh.position.x = -targetX * 0.4;
+        particlesMesh.position.y = -targetY * 0.4;
+      }
+
+      if (chidoriSurge > 0.001) {
+        chidoriSurge *= 0.92;
+      } else {
+        chidoriSurge = 0;
+      }
+
+      bgRenderer.render(bgScene, bgCamera);
+
+      // Renderiza o Viewport 3D do Modal quando aberto
+      if (isModalOpen && modalRenderer && activeBuildGroup) {
+        if (!isDragging) {
+          modalRotation.y += 0.009;
+        }
+        activeBuildGroup.rotation.x = modalRotation.x;
+        activeBuildGroup.rotation.y = modalRotation.y;
+
+        if (modalPulse > 0.001) {
+          const s = 1 + modalPulse;
+          activeBuildGroup.scale.set(s, s, s);
+          modalPulse *= 0.88;
+        } else {
+          activeBuildGroup.scale.set(1, 1, 1);
+        }
+
+        modalRenderer.render(modalScene, modalCamera);
+      }
+    }
+
+    // Responsividade fluida no redimensionamento de tela
+    window.addEventListener('resize', () => {
+      if (bgCamera && bgRenderer) {
+        bgCamera.aspect = window.innerWidth / window.innerHeight;
+        bgCamera.updateProjectionMatrix();
+        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+      }
+      if (isModalOpen) {
+        resizeModalCanvas();
+      }
+    });
+
+    // Inicialização garantida após o carregamento completo da janela
+    window.onload = function () {
+      renderBuilds('all');
+      initBackgroundWebGL();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
