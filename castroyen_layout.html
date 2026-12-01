@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CastroYen — WebGL Builds // Uchiha Edition</title>
+  <title>CastroYen — Jogos e Builds WebGL</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -126,24 +126,21 @@
         <div class="flex items-baseline gap-2">
           <span class="font-bold tracking-tight text-lg text-white">CastroYen</span>
           <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-widest text-white/50 border border-white/15 px-1.5 py-0.5 rounded">
-            UCHIHA // WGL
+            JOGOS // WEBGL
           </span>
         </div>
       </a>
 
       <!-- Filtros Rápidos (Sem Redirects) -->
-      <nav aria-label="Filtros de Builds" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 p-1 rounded-xl">
+      <nav aria-label="Filtros de jogos" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 p-1 rounded-xl">
         <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all">
-          Todas (06)
+          Todas (29)
         </button>
-        <button data-filter="doujutsu" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
-          Dōjutsu 3D
+        <button data-filter="surfers" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
+          Subway Surfers
         </button>
-        <button data-filter="raiton" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
-          Raiton / Shaders
-        </button>
-        <button data-filter="susanoo" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
-          Susanoo Mesh
+        <button data-filter="runner" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/60 hover:text-white transition-all">
+          Corridas
         </button>
       </nav>
 
@@ -152,13 +149,13 @@
         <button
           id="chidori-trigger"
           type="button"
-          title="Disparar pulso Chidori no cenário 3D"
+          title="Animar o fundo da interface"
           class="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white hover:text-black border border-white/15 font-mono text-xs text-white/80 transition-all active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
           </svg>
-          <span class="hidden sm:inline">Chidori</span>
+          <span class="hidden sm:inline">Pulso</span>
         </button>
 
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-xs">
@@ -177,16 +174,16 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/15 bg-white/[0.03] mb-5">
         <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
         <span class="font-mono text-[11px] uppercase tracking-widest text-white/70">
-          SASUKE ARCHIVE // WEBGL 2.0 RUNTIME
+          CATÁLOGO CASTROYEN // JOGOS WEB
         </span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08] mb-4">
-        Builds 3D minimalistas em <span class="text-white/50">alto FPS.</span>
+        Seus jogos e builds <span class="text-white/50">em um só lugar.</span>
       </h1>
 
       <p class="text-sm sm:text-base text-white/60 leading-relaxed max-w-xl">
-        Repositório experimental de shaders, malhas geométricas e simulações WebGL inspiradas no legado de Sasuke Uchiha. Clique em qualquer build para executar o viewport 3D instantaneamente.
+        Escolha um jogo para abrir a build compatível diretamente no CastroYen. Os cronômetros aparecem nos jogos compatíveis e podem ser movidos e configurados durante a partida.
       </p>
 
       <!-- Filtros Mobile -->
@@ -194,20 +191,17 @@
         <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-black transition-all">
           Todas
         </button>
-        <button data-filter="doujutsu" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
-          Dōjutsu 3D
+        <button data-filter="surfers" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
+          Subway Surfers
         </button>
-        <button data-filter="raiton" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
-          Raiton
-        </button>
-        <button data-filter="susanoo" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
-          Susanoo
+        <button data-filter="runner" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] border border-white/10 text-white/70 transition-all">
+          Corridas
         </button>
       </div>
     </section>
 
     <!-- Grade de Builds WebGL (Estilo Minimalista tavvkkj.xyz) -->
-    <section aria-label="Lista de Builds WebGL">
+    <section aria-label="Lista de jogos disponíveis">
       <div id="builds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <!-- Cards injetados via JavaScript para filtragem e execução instantânea -->
       </div>
@@ -221,16 +215,16 @@
       <div class="flex items-center gap-2">
         <span class="text-white font-semibold">CastroYen</span>
         <span>//</span>
-        <span>Konoha Nukenin WebGL Index</span>
+        <span>Jogos e builds compatíveis</span>
       </div>
       <div class="flex items-center gap-4">
-        <span>MONOCHROME GPU PIPELINE</span>
+        <span>CASTROYEN GAME LIBRARY</span>
         <span class="text-white/70">120HZ READY</span>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Interativo de Execução WebGL 3D (Sem Redirects Externos) -->
+  <!-- Player dos jogos locais do repositório -->
   <div
     id="viewport-modal"
     role="dialog"
@@ -240,7 +234,7 @@
   >
     <div class="relative w-full max-w-4xl bg-black border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
       
-      <!-- Cabeçalho do Viewport 3D -->
+      <!-- Cabeçalho do jogo selecionado -->
       <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-white/[0.02]">
         <div class="flex items-center gap-3 min-w-0">
           <span id="modal-code" class="font-mono text-xs px-2 py-0.5 rounded bg-white text-black font-bold">
@@ -252,13 +246,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button
-            id="toggle-wireframe"
-            type="button"
-            class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black font-mono text-xs transition-colors"
-          >
-            Wireframe: ON
-          </button>
+          <a id="open-game-tab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs text-white/70 hover:text-white hover:border-white/40">Nova aba</a>
           <button
             id="close-modal"
             type="button"
@@ -272,15 +260,15 @@
         </div>
       </div>
 
-      <!-- Área do Canvas 3D Interativo -->
-      <div id="modal-canvas-container" class="relative w-full h-[52vh] sm:h-[60vh] bg-black cursor-grab active:cursor-grabbing select-none">
-        <canvas id="modal-webgl-canvas" class="w-full h-full block"></canvas>
+      <!-- Player incorporado -->
+      <div id="modal-canvas-container" class="relative w-full h-[68vh] min-h-[360px] bg-black select-none">
+        <iframe id="game-frame" title="Jogo CastroYen" class="w-full h-full border-0 bg-black" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write" allowfullscreen></iframe>
 
         <!-- HUD Telemetria Interna do Build -->
         <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] text-white/60 space-y-1 bg-black/60 backdrop-blur-md px-3 py-2 rounded-xl border border-white/10">
-          <div id="hud-technique">TÉCNICA: ETERNAL MANGEKYŌ SHARINGAN</div>
-          <div id="hud-polys">VÉRTICES: 2,480 // DRAW CALLS: 4</div>
-          <div class="text-white/40">ARRASTE PARA ROTACIONAR • TOQUE PARA PULSAR</div>
+          <div id="hud-technique">JOGO: CASTROYEN</div>
+          <div id="hud-polys">CARREGANDO BUILD LOCAL</div>
+          <div class="text-white/40">ESC PARA FECHAR • O CRONÔMETRO PODE SER ARRASTADO</div>
         </div>
 
         <div class="absolute bottom-3 right-3 pointer-events-none font-mono text-[11px] text-white bg-black/70 px-2.5 py-1 rounded-lg border border-white/15">
@@ -291,83 +279,42 @@
       <!-- Rodapé do Modal -->
       <div class="px-4 sm:px-6 py-3 border-t border-white/10 bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/60">
         <p id="modal-desc" class="truncate">Simulação vetorial 3D em tempo real.</p>
-        <span class="font-mono text-[11px] text-white/40 shrink-0">CASTROYEN ENGINE v2.4</span>
+        <span class="font-mono text-[11px] text-white/40 shrink-0">CASTROYEN PLAYER</span>
       </div>
     </div>
   </div>
 
   <script>
-    /**
-     * Dados das Builds WebGL inspiradas em Sasuke Uchiha
-     * Estética monocromática minimalista com metadados técnicos
-     */
     const BUILDS = [
-      {
-        id: 'mangekyo',
-        code: '01',
-        name: 'MANGEKYO_ATOM.WGL',
-        category: 'doujutsu',
-        tag: 'DŌJUTSU 3D',
-        technique: 'ETERNAL MANGEKYŌ SHARINGAN',
-        desc: 'Anéis atômicos entrelaçados e núcleo Choku-Tomoe em rotação vetorial de alto FPS.',
-        vertices: '3,120',
-        drawCalls: '5',
-      },
-      {
-        id: 'chidori',
-        code: '02',
-        name: 'CHIDORI_SENBON.WGL',
-        category: 'raiton',
-        tag: 'RAITON SHADER',
-        technique: 'CHIDORI // MIL PÁSSAROS',
-        desc: 'Núcleo de alta frequência com descargas elétricas procedurais reagindo ao movimento.',
-        vertices: '4,860',
-        drawCalls: '6',
-      },
-      {
-        id: 'susanoo',
-        code: '03',
-        name: 'SUSANOO_RIBCAGE.WGL',
-        category: 'susanoo',
-        tag: 'SUSANOO MESH',
-        technique: 'ARMADURA ETÉREA // FORMA ESQUELÉTICA',
-        desc: 'Malha estrutural simétrica em wireframe monocromático com pulsação de chakra.',
-        vertices: '5,400',
-        drawCalls: '4',
-      },
-      {
-        id: 'amaterasu',
-        code: '04',
-        name: 'AMATERASU_VORTEX.WGL',
-        category: 'doujutsu',
-        tag: 'DŌJUTSU 3D',
-        technique: 'CHAMAS NEGRAS INEXTINGUÍVEIS',
-        desc: 'Vórtice helicoidal de partículas de alto contraste com ascensão turbulenta.',
-        vertices: '2,900',
-        drawCalls: '3',
-      },
-      {
-        id: 'rinnegan',
-        code: '05',
-        name: 'CHIBAKU_TENSEI.WGL',
-        category: 'doujutsu',
-        tag: 'RINNEGAN GRAVITY',
-        technique: 'DEVASTAÇÃO PLANETÁRIA // SINGULARIDADE',
-        desc: 'Esfera gravitacional central atraindo fragmentos poligonais em órbita contínua.',
-        vertices: '3,740',
-        drawCalls: '5',
-      },
-      {
-        id: 'kusanagi',
-        code: '06',
-        name: 'KUSANAGI_CHOKUTO.WGL',
-        category: 'raiton',
-        tag: 'WEAPON MESH',
-        technique: 'ESPADA DE KUSANAGI // FLUXO RAITON',
-        desc: 'Geometria laminada minimalista envolta por anéis de ressonância elétrica.',
-        vertices: '1,980',
-        drawCalls: '4',
-      },
+      { id: 'bangkok', code: '01', name: 'SUBWAY SURFERS · BANGKOK', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Bangkok.', technique: 'MAPA BANGKOK', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/bangkok/index.html', cover: './public/map-icons/ashuni/bangkok.png' },
+      { id: 'barcelona', code: '02', name: 'SUBWAY SURFERS · BARCELONA', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Barcelona.', technique: 'MAPA BARCELONA', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/barcelona/index.html', cover: './public/map-icons/barcelona.webp' },
+      { id: 'beijing', code: '03', name: 'SUBWAY SURFERS · BEIJING', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Beijing.', technique: 'MAPA BEIJING', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/beijing/index.html', cover: './public/map-icons/beijing.webp' },
+      { id: 'berlin', code: '04', name: 'SUBWAY SURFERS · BERLIN', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Berlin.', technique: 'MAPA BERLIN', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/berlin/index.html', cover: './public/map-icons/berlin-new.webp' },
+      { id: 'buenosaires', code: '05', name: 'SUBWAY SURFERS · BUENOS AIRES', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Buenos Aires.', technique: 'MAPA BUENOS AIRES', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/buenosaires/index.html', cover: './public/map-icons/buenos-aires.webp' },
+      { id: 'cairo', code: '06', name: 'SUBWAY SURFERS · CAIRO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Cairo.', technique: 'MAPA CAIRO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/cairo/index.html', cover: './public/map-icons/cairo.webp' },
+      { id: 'havana', code: '07', name: 'SUBWAY SURFERS · HAVANA', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Havana.', technique: 'MAPA HAVANA', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/havana/index.html', cover: './public/map-icons/havana.webp' },
+      { id: 'hongkong', code: '08', name: 'SUBWAY SURFERS · HONG KONG', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Hong Kong.', technique: 'MAPA HONG KONG', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/hongkong/index.html', cover: './public/map-icons/ashuni/hongkong.png' },
+      { id: 'houston', code: '09', name: 'SUBWAY SURFERS · HOUSTON', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Houston.', technique: 'MAPA HOUSTON', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/houston/index.html', cover: './public/map-icons/houston.png' },
+      { id: 'iceland', code: '10', name: 'SUBWAY SURFERS · ICELAND', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Iceland.', technique: 'MAPA ICELAND', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/iceland/index.html', cover: './public/map-icons/ashuni/iceland.jpg' },
+      { id: 'london', code: '11', name: 'SUBWAY SURFERS · LONDON', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa London.', technique: 'MAPA LONDON', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/london/index.html', cover: './public/map-icons/london.webp' },
+      { id: 'mexico', code: '12', name: 'SUBWAY SURFERS · MEXICO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Mexico.', technique: 'MAPA MEXICO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/mexico/index.html', cover: './public/map-icons/ashuni/mexico.jpg' },
+      { id: 'miami', code: '13', name: 'SUBWAY SURFERS · MIAMI', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Miami.', technique: 'MAPA MIAMI', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/miami/index.html', cover: './public/map-icons/miami.webp' },
+      { id: 'monaco', code: '14', name: 'SUBWAY SURFERS · MONACO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Monaco.', technique: 'MAPA MONACO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/monaco/index.html', cover: './public/map-icons/ashuni/monaco.jpg' },
+      { id: 'moscow', code: '15', name: 'SUBWAY SURFERS · MOSCOW', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Moscow.', technique: 'MAPA MOSCOW', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/moscow/index.html', cover: './public/map-icons/ashuni/moscow.png' },
+      { id: 'neworleans', code: '16', name: 'SUBWAY SURFERS · NEW ORLEANS', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa New Orleans.', technique: 'MAPA NEW ORLEANS', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/neworleans/index.html', cover: './public/map-icons/new-orleans.webp' },
+      { id: 'newyork', code: '17', name: 'SUBWAY SURFERS · NEW YORK', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa New York.', technique: 'MAPA NEW YORK', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/newyork/index.html', cover: './public/map-icons/ashuni/newyork.jpg' },
+      { id: 'paris', code: '18', name: 'SUBWAY SURFERS · PARIS', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Paris.', technique: 'MAPA PARIS', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/paris/index.html', cover: './public/map-icons/ashuni/paris.png' },
+      { id: 'rio', code: '19', name: 'SUBWAY SURFERS · RIO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Rio.', technique: 'MAPA RIO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/rio/index.html', cover: './public/map-icons/ashuni/rio.png' },
+      { id: 'saintpetersburg', code: '20', name: 'SUBWAY SURFERS · SAINT PETERSBURG', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Saint Petersburg.', technique: 'MAPA SAINT PETERSBURG', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/saintpetersburg/index.html', cover: './public/map-icons/ashuni/saintpetersburg.jpg' },
+      { id: 'sanfrancisco', code: '21', name: 'SUBWAY SURFERS · SAN FRANCISCO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa San Francisco.', technique: 'MAPA SAN FRANCISCO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/sanfrancisco/index.html', cover: './public/map-icons/san-francisco.png' },
+      { id: 'tokyo', code: '22', name: 'SUBWAY SURFERS · TOKYO', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Tokyo.', technique: 'MAPA TOKYO', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/tokyo/index.html', cover: './public/map-icons/ashuni/tokyo.png' },
+      { id: 'venice-normal', code: '23', name: 'SUBWAY SURFERS · VENICE CLASSIC', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Venice Classic.', technique: 'MAPA VENICE CLASSIC', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/venice-normal/index.html', cover: './public/map-icons/venice-new.png' },
+      { id: 'venice', code: '24', name: 'SUBWAY SURFERS · VENICE', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Venice.', technique: 'MAPA VENICE', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/venice/index.html', cover: './public/map-icons/venice-new.png' },
+      { id: 'winterholiday', code: '25', name: 'SUBWAY SURFERS · WINTER HOLIDAY', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Winter Holiday.', technique: 'MAPA WINTER HOLIDAY', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/winterholiday/index.html', cover: './public/map-icons/ashuni/winterholiday.jpg' },
+      { id: 'zurich', code: '26', name: 'SUBWAY SURFERS · ZURICH', category: 'surfers', tag: 'SUBWAY SURFERS', desc: 'Build WebGL de Subway Surfers — mapa Zurich.', technique: 'MAPA ZURICH', vertices: 'WEBGL', drawCalls: 'HTML', url: './public/maps/zurich/index.html', cover: './public/map-icons/zurich.png' },
+      { id: 'subwaycrackers', code: '27', name: 'SUBWAY CRACKERS', category: 'runner', tag: 'CORRIDA', desc: 'Build Unity WebGL de Subway Crackers.', technique: 'SUBWAY CRACKERS', vertices: 'UNITY', drawCalls: 'HTML', url: './public/maps/subwaycrackers/index.html', cover: './public/map-icons/moggers.png' },
+      { id: 'moggers', code: '28', name: 'SUBWAY MOGGERS', category: 'runner', tag: 'SEM CRONÔMETRO', desc: 'Subway Moggers. O cronômetro não é carregado neste jogo.', technique: 'SUBWAY MOGGERS', vertices: 'HTML5', drawCalls: 'HTML', url: '/moggers/index.html', cover: './public/map-icons/moggers.png' },
+      { id: 'moggers-ultimate', code: '29', name: 'SUBWAY MOGGERS · ULTIMATE', category: 'runner', tag: 'SEM CRONÔMETRO', desc: 'Edição Ultimate de Subway Moggers. O cronômetro não é carregado neste jogo.', technique: 'SUBWAY MOGGERS ULTIMATE', vertices: 'HTML5', drawCalls: 'HTML', url: '/moggers/ultimate.html', cover: './public/map-icons/moggers.png' },
     ];
 
     /**
@@ -434,7 +381,7 @@
             data-build-id="${build.id}"
             tabindex="0"
             role="button"
-            aria-label="Abrir build ${build.name}"
+            aria-label="Abrir jogo ${build.name}"
             class="build-card group relative rounded-2xl border border-white/12 bg-black/75 backdrop-blur-md p-5 flex flex-col justify-between cursor-pointer focus:outline-none focus:border-white"
           >
             <!-- Topo do Card -->
@@ -451,7 +398,7 @@
               <!-- Preview Geométrico Minimalista -->
               <div class="h-28 rounded-xl border border-white/10 bg-white/[0.02] group-hover:bg-white/[0.05] group-hover:border-white/25 transition-colors flex items-center justify-center mb-5 relative overflow-hidden">
                 <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:12px_12px]"></div>
-                ${getCardSVG(build.id)}
+                <img src="${build.cover}" alt="" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('/public/map-icons/','/map-icons/') }" loading="lazy" class="relative z-10 h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105" />
               </div>
 
               <h3 class="font-mono text-sm sm:text-base font-bold text-white tracking-tight mb-1.5 group-hover:underline underline-offset-4">
@@ -464,7 +411,7 @@
 
             <!-- Rodapé do Card -->
             <div class="pt-3.5 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
-              <span class="text-white/40">${build.vertices} VERTS</span>
+              <span class="text-white/40">${build.vertices}</span>
               <span class="inline-flex items-center gap-1.5 text-white font-medium group-hover:translate-x-0.5 transition-transform">
                 EXECUTAR
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -645,6 +592,7 @@
     let modalRotation = { x: 0.25, y: 0.4 };
     let modalPulse = 0;
     let currentModalBuildId = 'mangekyo';
+    let activeOpenRequest = 0;
 
     const modalEl = document.getElementById('viewport-modal');
     const modalCanvas = document.getElementById('modal-webgl-canvas');
@@ -790,29 +738,44 @@
       modalScene.add(activeBuildGroup);
     }
 
-    function openBuildModal(buildId) {
+    async function openBuildModal(buildId) {
       const build = BUILDS.find((b) => b.id === buildId) || BUILDS[0];
+      const requestId = ++activeOpenRequest;
       currentModalBuildId = build.id;
 
       document.getElementById('modal-code').textContent = build.code;
       document.getElementById('modal-title').textContent = build.name;
       document.getElementById('modal-desc').textContent = build.desc;
-      document.getElementById('hud-technique').textContent = `TÉCNICA: ${build.technique}`;
-      document.getElementById('hud-polys').textContent = `VÉRTICES: ${build.vertices} // DRAW CALLS: ${build.drawCalls}`;
+      document.getElementById('hud-technique').textContent = `JOGO: ${build.technique}`;
+      document.getElementById('hud-polys').textContent = `${build.vertices} · PLAYER CASTROYEN`;
+      document.getElementById('game-frame').title = build.name;
+      document.getElementById('game-frame').src = 'about:blank';
 
       modalEl.classList.remove('hidden');
       modalEl.classList.add('flex');
       isModalOpen = true;
 
-      initModalRenderer();
-      resizeModalCanvas();
-      createBuildMesh(build.id, isWireframe);
+      const fallbackUrl = build.url;
+      const candidates = [build.url.replace('./public/', './'), fallbackUrl];
+      let gameUrl = fallbackUrl;
+      for (const candidate of candidates) {
+        try {
+          const response = await fetch(candidate, { method: 'HEAD' });
+          if (response.ok) { gameUrl = candidate; break; }
+        } catch (_) {}
+      }
+      if (requestId !== activeOpenRequest) return;
+      document.getElementById('game-frame').src = gameUrl;
+      document.getElementById('open-game-tab').href = gameUrl;
+
     }
 
     function closeBuildModal() {
       modalEl.classList.add('hidden');
       modalEl.classList.remove('flex');
       isModalOpen = false;
+      activeOpenRequest++;
+      document.getElementById('game-frame').src = 'about:blank';
     }
 
     document.getElementById('close-modal').addEventListener('click', closeBuildModal);
@@ -821,12 +784,6 @@
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isModalOpen) closeBuildModal();
-    });
-
-    document.getElementById('toggle-wireframe').addEventListener('click', (e) => {
-      isWireframe = !isWireframe;
-      e.currentTarget.textContent = `Wireframe: ${isWireframe ? 'ON' : 'OFF'}`;
-      createBuildMesh(currentModalBuildId, isWireframe);
     });
 
     // Interação Mouse & Touch dentro do Viewport 3D do Modal

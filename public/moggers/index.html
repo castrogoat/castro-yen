@@ -870,12 +870,12 @@
         // Hub bridge: the parent d-pad sends one semantic key event per touch.
         // Keep a short per-key guard because some mobile WebViews can emit the
         // same postMessage twice during pointer/touch promotion.
-        (function installSurfVT14Bridge() {
+        (function installCastroYenBridge() {
             var lastHubKey = '';
             var lastHubKeyAt = 0;
             window.addEventListener('message', function (event) {
                 var data = event.data || {};
-                if (data.type !== 'SURFVT14_KEY') return;
+                if (data.type !== 'CastroYen_KEY') return;
                 var eventType = data.eventType === 'keyup' ? 'keyup' : 'keydown';
                 var key = String(data.key || '');
                 if (!key) return;

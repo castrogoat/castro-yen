@@ -1,18 +1,5 @@
 # CastroYen Game Builds
 
-This repository is being prepared to hold the static game builds used by SurfVT14.
+Interface e catálogo das builds WebGL disponíveis. Abra `index.html` para navegar pelos mapas e jogos publicados em `public/maps` e `public/moggers`.
 
-## Current status
-
-Only this README is currently uploaded to GitHub. The game build files have not been uploaded yet because this session has no working Git push credential, and the connected GitHub tools cannot transfer the large binary build files.
-
-A complete local Git repository has been prepared in the workspace at `/workspace/surfvt14-game-builds`, commit `2c678134254d6a49b98defe373238ca13b877e8a`. It contains the game builds listed below, without training builds.
-
-## Planned contents
-
-- 26 Subway Surfers maps, with available Unity files and per-map `unlock-all.js` and `infinite-save.js`.
-- Subway Crackers and its save bootstrap/backup.
-- Subway Moggers Lite and Ultimate.
-- Venice modded and Venice Normal.
-
-Original site repository: https://github.com/vtcaua2014-dev/surfvt
+O cronômetro LiveSplit está em `public/chronometers/Livesplit.js` e é incluído nas páginas de Subway Surfers e Subway Crackers. Ele não é carregado nas páginas do Subway Moggers.
